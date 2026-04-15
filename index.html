@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিশেষ উপহার | শুভ জন্মদিন বউ 🦋</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;600;700&family=Parisienne&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --gold: #f1c40f;
+            --bg: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ১. ডিজিটাল খাম এনিমেশন */
+        #envelope-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg); z-index: 1500;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .envelope {
+            position: relative; width: 300px; height: 200px;
+            background: #c0392b; border-radius: 0 0 10px 10px;
+            cursor: pointer; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .envelope::before {
+            content: ''; position: absolute; top: -110px; left: 0;
+            border-left: 150px solid transparent; border-right: 150px solid transparent;
+            border-bottom: 110px solid #e74c3c;
+            transition: transform 0.8s ease; transform-origin: bottom; z-index: 2;
+        }
+
+        .envelope.open::before { transform: rotateX(180deg); }
+
+        .letter {
+            position: absolute; bottom: 10px; left: 10px;
+            width: 280px; height: 180px; background: white;
+            border-radius: 5px; padding: 20px; color: black;
+            text-align: center; z-index: 1;
+            transition: transform 1s ease 0.8s;
+        }
+
+        .envelope.open .letter { transform: translateY(-130px); }
+
+        /* ২. মূল কন্টেন্ট স্ক্রিন */
+        #main-content {
+            display: none;
+            text-align: center;
+            z-index: 100;
+            max-width: 600px;
+            padding: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .main-photo {
+            width: 220px; height: 220px; border-radius: 50%;
+            border: 5px solid white; object-fit: cover;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .birthday-title {
+            font-family: 'Parisienne', cursive;
+            font-size: 3.5rem; color: var(--gold);
+            text-shadow: 0 0 15px var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .message-box { font-size: 1.2rem; line-height: 1.8; margin: 20px 0; min-height: 100px; }
+
+        .btn-modern {
+            background: linear-gradient(45deg, var(--primary), #ff8fa3);
+            color: white; padding: 15px 40px; border: none;
+            border-radius: 50px; font-size: 1.2rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        /* ৩. সাদা ভালোবাসার বৃষ্টি */
+        .white-heart-rain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 50;
+        }
+
+        .falling-heart {
+            position: absolute; color: rgba(255, 255, 255, 0.6);
+            font-size: 20px; animation: fall 8s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .instruction {
+            position: absolute; bottom: -50px; width: 100%;
+            color: white; font-size: 0.9rem; opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="envelope-container">
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="letter">
+                <p style="font-weight: bold; margin-bottom: 10px;">প্রিয়তমা 🤍🦋,</p>
+                <p>তোমার জন্য একটি বিশেষ বার্তা আছে জান ।</p>
+                <p style="color: var(--primary); font-size: 1.5rem; margin-top: 10px;">❤️</p>
+            </div>
+            <div class="instruction">খামটির ওপর ক্লিক করো </div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <img src="https://i.ibb.co.com/wFcgMj4b/wFcgMj4b.jpg" class="main-photo" alt="Birthday Photo" onerror="this.src='https://via.placeholder.com/220?text=Birthday+Photo'">
+        
+        <h1 class="birthday-title">শুভ জন্মদিন মিমি 🤍🦋!</h1>
+        <div class="message-box" id="typed-message"></div>
+        
+        <button class="btn-modern" id="propose-btn" style="display: none;" onclick="celebrate()">আমার একটি প্রশ্ন আছে...</button>
+    </div>
+
+    <div class="white-heart-rain" id="heart-rain-container"></div>
+
+    <script>
+        function openEnvelope() {
+            // মিউজিক চালু
+            document.getElementById('bgMusic').play();
+            
+            // খাম খোলার এনিমেশন
+            document.querySelector('.envelope').classList.add('open');
+            
+            // ১ সেকেন্ড পর খাম সরিয়ে মূল কন্টেন্ট আনা
+            setTimeout(() => {
+                document.getElementById('envelope-container').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('envelope-container').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    startTyping();
+                    startHeartRain();
+                }, 800);
+            }, 2500);
+        }
+
+        // টাইপরাইটার
+        const message = "আজকের দিনটি তোমার মতোই বিশেষ। তোমার হাসি যেন চিরকাল এমন উজ্জ্বল থাকে। আমার কাছে তোমার জন্য একটি ছোট সারপ্রাইজ আছে...";
+        let index = 0;
+        function startTyping() {
+            if (index < message.length) {
+                document.getElementById('typed-message').innerHTML += message.charAt(index);
+                index++;
+                setTimeout(startTyping, 60);
+            } else {
+                document.getElementById('propose-btn').style.display = 'inline-block';
+            }
+        }
+
+        // সাদা ভালোবাসার বৃষ্টি
+        function startHeartRain() {
+            const container = document.getElementById('heart-rain-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerHTML = '🤍'; // সাদা হার্ট ইমোজি
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+                heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 400);
+        }
+
+        function celebrate() {
+            alert("হবে কি আমার চিরসাথী ময়না ? 🤍🦋");
+        }
+    </script>
+</body>
+</html>
